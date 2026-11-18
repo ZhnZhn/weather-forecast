@@ -27,13 +27,13 @@
   "author": "Yevhenii Molodyi",
   "license": "BSD-3-Clause",
   "dependencies": {
-    "@babel/runtime": "^7.29.10",
+    "@babel/runtime": "^7.29.14",
     "leaflet": "^1.7.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-redux": "^9.3.1",
     "redux": "^5.0.1",
-    "redux-saga": "^1.5.1"
+    "redux-saga": "^1.6.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
