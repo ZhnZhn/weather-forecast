@@ -1,7 +1,7 @@
 "use strict";
 
 exports.__esModule = true;
-exports.crStyle2 = exports.crShowHideStyle = exports.crShowHide = exports.crCn = exports.S_NONE = exports.S_BLOCK = exports.CL_DIALOG = exports.CL_BG = void 0;
+exports.crStyle2 = exports.crShowHideStyle = exports.crShowHide = exports.crCn = exports.S_NONE = exports.S_INLINE_BLOCK = exports.S_BLOCK = exports.CL_DIALOG = exports.CL_BG = void 0;
 const _isArr = Array.isArray;
 const _getCn = arrOrStr => _isArr(arrOrStr) ? arrOrStr[0] ? arrOrStr[1] : '' : arrOrStr || '';
 const crCn = (conf1, conf2) => {
@@ -22,6 +22,9 @@ const S_BLOCK = exports.S_BLOCK = {
 };
 const S_NONE = exports.S_NONE = {
   display: 'none'
+};
+const S_INLINE_BLOCK = exports.S_INLINE_BLOCK = {
+  display: 'inline-block'
 };
 const CL_SHOW_POPUP = 'show-popup';
 const crShowHide = (is, className, withoutAnimation, animationClassName) => is ? [crCn(className, [!withoutAnimation, animationClassName || CL_SHOW_POPUP]), S_BLOCK] : [className, S_NONE];

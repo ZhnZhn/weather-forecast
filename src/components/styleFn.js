@@ -24,6 +24,7 @@ export const CL_DIALOG = 'dialog';
 
 export const  S_BLOCK = { display: 'block' }
 export const  S_NONE = { display: 'none' }
+export const  S_INLINE_BLOCK = { display: 'inline-block' }
 
 const CL_SHOW_POPUP = 'show-popup';
 export const crShowHide = (
