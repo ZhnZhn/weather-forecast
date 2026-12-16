@@ -22,9 +22,15 @@ export const crStyle2 = (
 export const CL_BG = 'bg'
 export const CL_DIALOG = 'dialog';
 
-export const  S_BLOCK = { display: 'block' }
-export const  S_NONE = { display: 'none' }
-export const  S_INLINE_BLOCK = { display: 'inline-block' }
+const _fCrStyle = propName => value => ({
+  [propName]: value
+})
+, _crDisplayStyle = _fCrStyle('display');
+export const  S_BLOCK = _crDisplayStyle('block')
+export const  S_NONE = _crDisplayStyle('none')
+export const  S_INLINE_BLOCK = _crDisplayStyle('inline-block')
+
+export const crColorStyle = _fCrStyle('color')
 
 const CL_SHOW_POPUP = 'show-popup';
 export const crShowHide = (

@@ -1,4 +1,7 @@
-import { CL_BG } from '../styleFn';
+import {
+  CL_BG,
+  crColorStyle
+} from '../styleFn';
 
 import useLayoutButton from '../hooks/useLayoutButton';
 import useHotKey from '../hotkeys/useHotKey';
@@ -25,22 +28,16 @@ import {
 
 const TITLE_TOGGLE_FORECAST = "Toggle Forecast Popup";
 const TITLE_SETTINGS_DIALOG = "Open Settings Dialog";
-const TITLE = "Weather v0.3.0";
+const TITLE_APP = "Weather v0.3.0";
 
-const CL_TITLE = 'header__title'
+const CL_TITLE_APP = 'header__title'
 , CL_LINK_PREF = 'header__link-pref'
 , CL_LINK = 'header__link-provider'
 , CL_GITHUB = 'header__github-link'
-, S_BT_ICON = {
-  color: "#80c040"
-}
-, S_BT_ICON_OPEN = {
-  color: "#795548"
-};
+, S_BT_ICON = crColorStyle("#80c040")
+, S_BT_ICON_OPEN = crColorStyle("#795548");
 
-const Header = ({
-  style
-}) => {
+const Header = (props) => {
   const [
     isActiveForecats,
     hForecast
@@ -63,15 +60,15 @@ const Header = ({
     <header
        role="banner"
        className={CL_BG}
-       style={style}
+       style={props.style}
     >
       <ProgressLoading />
       <HamburgerButton
          storeKey="isPushMenu"
          onClick={toggleLayout}
       />
-      <span className={CL_TITLE}>
-        {TITLE}
+      <span className={CL_TITLE_APP}>
+        {TITLE_APP}
       </span>
       <HGap w={6} />
        <FlatButtonForecast

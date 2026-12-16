@@ -17,20 +17,14 @@ var _handlers = require("../../flux/handlers");
 var _jsxRuntime = require("react/jsx-runtime");
 const TITLE_TOGGLE_FORECAST = "Toggle Forecast Popup";
 const TITLE_SETTINGS_DIALOG = "Open Settings Dialog";
-const TITLE = "Weather v0.3.0";
-const CL_TITLE = 'header__title',
+const TITLE_APP = "Weather v0.3.0";
+const CL_TITLE_APP = 'header__title',
   CL_LINK_PREF = 'header__link-pref',
   CL_LINK = 'header__link-provider',
   CL_GITHUB = 'header__github-link',
-  S_BT_ICON = {
-    color: "#80c040"
-  },
-  S_BT_ICON_OPEN = {
-    color: "#795548"
-  };
-const Header = ({
-  style
-}) => {
+  S_BT_ICON = (0, _styleFn.crColorStyle)("#80c040"),
+  S_BT_ICON_OPEN = (0, _styleFn.crColorStyle)("#795548");
+const Header = props => {
   const [isActiveForecats, hForecast] = (0, _useLayoutButton.default)("isPopupForecast", _handlers.toggleLayout),
     [isActiveSettings, hSettings] = (0, _useLayoutButton.default)("isSettings", _handlers.showSettings);
   (0, _useHotKey.default)(_hotkeys.HK_FORECAST, hForecast);
@@ -38,13 +32,13 @@ const Header = ({
   return /*#__PURE__*/(0, _jsxRuntime.jsxs)("header", {
     role: "banner",
     className: _styleFn.CL_BG,
-    style: style,
+    style: props.style,
     children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_ProgressLoading.default, {}), /*#__PURE__*/(0, _jsxRuntime.jsx)(_HamburgerButton.default, {
       storeKey: "isPushMenu",
       onClick: _handlers.toggleLayout
     }), /*#__PURE__*/(0, _jsxRuntime.jsx)("span", {
-      className: CL_TITLE,
-      children: TITLE
+      className: CL_TITLE_APP,
+      children: TITLE_APP
     }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_Gap.HGap, {
       w: 6
     }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_FlatButtons.FlatButtonForecast, {
