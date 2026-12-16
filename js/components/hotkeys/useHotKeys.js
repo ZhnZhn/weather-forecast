@@ -5,8 +5,9 @@ exports.default = void 0;
 var _isTypeFn = require("../../utils/isTypeFn");
 var _uiApi = require("../uiApi");
 var _hmHotkeys = require("./hm-hotkeys");
+const _isHotKeyCase = evt => (evt.altKey || evt.metaKey) && evt.key;
 const _onKeyDown = evt => {
-  if ((evt.altKey && evt.ctrlKey || evt.metaKey) && evt.key) {
+  if (_isHotKeyCase(evt)) {
     const _onKeyDownHotKey = _hmHotkeys.hmHotKeys[evt.key.toUpperCase()];
     if ((0, _isTypeFn.isFn)(_onKeyDownHotKey)) {
       evt.stopImmediatePropagation();

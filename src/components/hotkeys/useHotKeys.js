@@ -8,10 +8,11 @@ import {
   clearHotKeys
 } from './hm-hotkeys';
 
+const _isHotKeyCase = (
+  evt
+) => (evt.altKey || evt.metaKey) && evt.key;
 const _onKeyDown = (evt) => {
-  if (((evt.altKey && evt.ctrlKey) || evt.metaKey)
-     && evt.key
-  ) {
+  if (_isHotKeyCase(evt)) {
     const _onKeyDownHotKey = hmHotKeys[evt.key.toUpperCase()];
     if (isFn(_onKeyDownHotKey)) {
       evt.stopImmediatePropagation()
