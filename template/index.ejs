@@ -37,7 +37,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <base target="_blank">
     
-  <link rel="stylesheet" href="css/app-a0b221bedf.min.css">  
+  <link rel="stylesheet" href="css/app-c744fb4404.min.css">  
 
 </head>
 <body>
@@ -62,6 +62,8 @@
       
    <script defer src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" 
      integrity="sha384-RFZC58YeKApoNsIbBxf4z6JJXmh+geBSgkCQXFyh+4tiFSJmJBt+2FbjxW7Ar16M" crossorigin="anonymous"></script>               
+      
+  <!--script src="app/lib"></script-->
 <%
  const isFileName = (fileName, token) => fileName.indexOf(token) !== -1;
  for (let index in htmlWebpackPlugin.files.js ) {
@@ -70,6 +72,6 @@
       || isFileName(fileName, "app_")) { %>
    <script src="<%=fileName %>" defer></script>
   <% } 
-} %>        
+} %>
 </body>
 </html>
